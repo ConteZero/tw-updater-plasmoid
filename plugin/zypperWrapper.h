@@ -25,6 +25,7 @@
 #include <QProcess>
 #include <QXmlStreamReader>
 #include <QTimer>
+#include <QProcessEnvironment>
 
 class ZypperWrapper : public QObject
 {
@@ -65,7 +66,11 @@ class ZypperWrapper : public QObject
 		void installProcessFinished();
 		void checkProcessFinished();
 		void searchUpdatesText();
-				
+		// QProcessEnvironment createScreenEnvironment() const;
+		// void initializeScreenDir();
+		// QString m_screenDir;
+		// QString m_symlinkPath;
+	
 	public:
 		explicit ZypperWrapper(QObject *parent = nullptr);
 		~ZypperWrapper();
@@ -86,6 +91,7 @@ class ZypperWrapper : public QObject
 	private Q_SLOTS:
 		void checkUpdatesOutput();
 		void checkUpdatesFinished(int exitCode, QProcess::ExitStatus exitStatus);
+		// void handleScreenPermissionError();
 		void checkUpdatesError(QProcess::ProcessError error);
 		void installUpdatesOutput();
 		void installUpdatesFinished(int exitCode, QProcess::ExitStatus exitStatus);

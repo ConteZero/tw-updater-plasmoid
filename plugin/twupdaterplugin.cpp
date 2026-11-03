@@ -20,10 +20,44 @@
 #include "updaterBackend.h"
 
 #include <QtQml>
+#include <QFile>
+#include <QTextStream>
+#include <QDateTime>
+
+void myMessageOutput(QtMsgType type, const QMessageLogContext &context, const QString &msg)
+{
+    Q_UNUSED(context); 
+
+    QFile outFile(QStringLiteral("/tmp/twupdater_debug.log"));
+    if (outFile.open(QIODevice::WriteOnly | QIODevice::Append | QIODevice::Text)) {
+        QTextStream stream(&outFile);
+        QString time = QDateTime::currentDateTime().toString(QStringLiteral("yyyy-MM-dd hh:mm:ss.zzz"));
+        
+        switch (type) {
+        case QtDebugMsg:
+            stream << "[" << time << "] [DEBUG] " << msg << "\n";
+            break;
+        case QtInfoMsg: // Aggiunto per risolvere il warning del case mancante
+            stream << "[" << time << "] [INFO] " << msg << "\n";
+            break;
+        case QtWarningMsg:
+            stream << "[" << time << "] [WARNING] " << msg << "\n";
+            break;
+        case QtCriticalMsg:
+            stream << "[" << time << "] [CRITICAL] " << msg << "\n";
+            break;
+        case QtFatalMsg:
+            stream << "[" << time << "] [FATAL] " << msg << "\n";
+            break;
+        }
+    }
+}
 
 void TwupdaterPlugin::registerTypes(const char* uri)
 {
-    Q_ASSERT(QLatin1String(uri) == QLatin1String("org.kde.plasma.private.twupdater"));
+	// qInstallMessageHandler(myMessageOutput); //DEBUG
+	
+	Q_ASSERT(QLatin1String(uri) == QLatin1String("org.kde.plasma.private.twupdater"));
 
 	qmlRegisterSingletonType<UpdaterBackend>(uri, 1, 0, "UpdaterBackend", [](QQmlEngine*, QJSEngine*) -> QObject* { return new UpdaterBackend; });
 }

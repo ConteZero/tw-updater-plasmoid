@@ -174,8 +174,8 @@ void UpdaterBackend::operationAbortedWrapperReceived(int aborttype)
 // 	qDebug() << "operationAbortedWrapperReceived " << QTime::currentTime().toString() << QString::number(aborttype);
 	if ((aborttype == 0) || (aborttype == 2)) {
 		inhibitor(false);
-	} else if (aborttype == 10) {
-		QString abortText = wrapper->getNotificationText(10);
+	} else if ((aborttype == 10) || (aborttype == 90)) {
+		QString abortText = wrapper->getNotificationText(aborttype);
 		KNotification::event(KNotification::Notification, QStringLiteral("Tumbleweed Updater"), abortText, QStringLiteral("update-none"), KNotification::Persistent);
 	}
 	Q_EMIT UpdaterBackend::operationAborted(aborttype);

@@ -21,6 +21,8 @@
 
 #include <QQmlExtensionPlugin>
 
+void myMessageOutput(QtMsgType type, const QMessageLogContext &context, const QString &msg);
+
 class TwupdaterPlugin : public QQmlExtensionPlugin
 {
     Q_OBJECT
